@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage | Premium Travel Experiences</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-cream: #F5F0EB;
+            --color-charcoal: #1A1A1A;
+            --color-warm-gray: #8A8579;
+            --color-terracotta: #C4704C;
+            --color-sage: #7A8B7A;
+            --color-sand: #D9CFC2;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-cream);
+            color: var(--color-charcoal);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(245, 240, 235, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 16px 48px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--color-cream);
+            text-decoration: none;
+            transition: color 0.4s;
+        }
+
+        nav.scrolled .logo {
+            color: var(--color-charcoal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--color-cream);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--color-charcoal);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 120px 48px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1920&q=80') center/cover;
+            filter: brightness(0.6);
+            transform: scale(1.05);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1.05); }
+            to { transform: scale(1.15); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-sand);
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s 0.3s forwards;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 400;
+            line-height: 1.05;
+            color: var(--color-cream);
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s 0.5s forwards;
+        }
+
+        .hero p {
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--color-sand);
+            max-width: 500px;
+            margin-bottom: 48px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s 0.7s forwards;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-cream);
+            text-decoration: none;
+            padding: 20px 40px;
+            border: 1px solid rgba(245, 240, 235, 0.4);
+            transition: all 0.4s;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s 0.9s forwards;
+        }
+
+        .hero-cta:hover {
+            background: var(--color-cream);
+            color: var(--color-charcoal);
+            border-color: var(--color-cream);
+        }
+
+        .hero-cta svg {
+            width: 20px;
+            transition: transform 0.3s;
+        }
+
+        .hero-cta:hover svg {
+            transform: translateX(4px);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 48px;
+            right: 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--color-cream);
+            opacity: 0;
+            animation: fadeUp 0.8s 1.2s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--color-cream), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* Destinations Section */
+        .destinations {
+            padding: 160px 48px;
+            background: var(--color-cream);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 80px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-terracotta);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--color-charcoal);
+        }
+
+        .section-link {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-charcoal);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: gap 0.3s;
+        }
+
+        .section-link:hover {
+            gap: 20px;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .destination-card {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.8) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+        }
+
+        .destination-name {
+            font-family: var(--font-display);
+            font-size: 32px;
+            color: var(--color-cream);
+            margin-bottom: 8px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s 0.1s;
+        }
+
+        .destination-card:hover .destination-name {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .destination-location {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-sand);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s 0.2s;
+        }
+
+        .destination-card:hover .destination-location {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        .philosophy-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .philosophy-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px;
+            background: var(--color-charcoal);
+        }
+
+        .philosophy .section-tag {
+            color: var(--color-sand);
+        }
+
+        .philosophy .section-title {
+            color: var(--color-cream);
+            margin-bottom: 48px;
+        }
+
+        .philosophy-text {
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--color-warm-gray);
+            margin-bottom: 32px;
+        }
+
+        .philosophy-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-top: 64px;
+            padding-top: 64px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 48px;
+            color: var(--color-cream);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-warm-gray);
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 160px 48px;
+            background: var(--color-cream);
+        }
+
+        .experience-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 100px;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 64px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .experience-card {
+            padding: 48px;
+            background: white;
+            border: 1px solid var(--color-sand);
+            transition: all 0.4s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 32px 64px rgba(26, 26, 26, 0.08);
+        }
+
+        .experience-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 32px;
+            color: var(--color-terracotta);
+        }
+
+        .experience-card h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: var(--color-charcoal);
+        }
+
+        .experience-card p {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--color-warm-gray);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 160px 48px;
+            background: var(--color-charcoal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '"';
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display);
+            font-size: 400px;
+            color: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+
+        .testimonials .section-header {
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonials .section-tag {
+            color: var(--color-terracotta);
+        }
+
+        .testimonials .section-title {
+            color: var(--color-cream);
+        }
+
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-quote {
+            font-family: var(--font-display);
+            font-size: clamp(24px, 3vw, 36px);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--color-cream);
+            margin-bottom: 48px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .testimonial-author img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 16px;
+        }
+
+        .author-name {
+            font-family: var(--font-display);
+            font-size: 20px;
+            color: var(--color-cream);
+        }
+
+        .author-location {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-warm-gray);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 200px 48px;
+            background: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=80') center/cover fixed;
+            position: relative;
+            text-align: center;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 26, 26, 0.6);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 400;
+            color: var(--color-cream);
+            margin-bottom: 24px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--color-sand);
+            margin-bottom: 48px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-charcoal);
+            background: var(--color-cream);
+            padding: 24px 48px;
+            text-decoration: none;
+            transition: all 0.4s;
+        }
+
+        .cta-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 48px;
+            background: var(--color-charcoal);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 64px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--color-cream);
+            margin-bottom: 24px;
+        }
+
+        .footer-brand p {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--color-warm-gray);
+        }
+
+        .footer-column h4 {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-cream);
+            margin-bottom: 24px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            font-size: 14px;
+            color: var(--color-warm-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-cream);
+        }
+
+        .footer-bottom {
+            margin-top: 80px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--color-warm-gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .social-links a {
+            color: var(--color-warm-gray);
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--color-cream);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .destinations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .philosophy {
+                grid-template-columns: 1fr;
+            }
+
+            .philosophy-image {
+                height: 50vh;
+            }
+
+            .philosophy-content {
+                padding: 80px 48px;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 24px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .destinations {
+                padding: 100px 24px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+            }
+
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .philosophy-stats {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .cta {
+                padding: 120px 24px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">VOYAGE</a>
+        <ul class="nav-links">
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-label">Premium Travel Experiences</p>
+            <h1>Discover the World's Hidden Treasures</h1>
+            <p>Curated journeys to extraordinary destinations, crafted for the modern traveler seeking authentic encounters and unforgettable memories.</p>
+            <a href="#destinations" class="hero-cta">
+                Explore Destinations
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <section class="destinations" id="destinations">
+        <div class="section-header">
+            <div>
+                <p class="section-tag">Curated Destinations</p>
+                <h2 class="section-title">Where Will Your<br>Journey Take You?</h2>
+            </div>
+            <a href="#" class="section-link">
+                View All Destinations
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali">
+                <div class="destination-overlay">
+                    <h3 class="destination-name">Bali</h3>
+                    <p class="destination-location">Indonesia</p>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80" alt="Kyoto">
+                <div class="destination-overlay">
+                    <h3 class="destination-name">Kyoto</h3>
+                    <p class="destination-location">Japan</p>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800&q=80" alt="Amalfi">
+                <div class="destination-overlay">
+                    <h3 class="destination-name">Amalfi Coast</h3>
+                    <p class="destination-location">Italy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="philosophy" id="about">
+        <div class="philosophy-image">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=80" alt="Travel Philosophy">
+        </div>
+        <div class="philosophy-content">
+            <p class="section-tag">Our Philosophy</p>
+            <h2 class="section-title">Travel That<br>Transforms</h2>
+            <p class="philosophy-text">We believe travel should be more than a vacation—it should be a transformation. Every journey we craft is designed to connect you with local cultures, hidden landscapes, and authentic experiences that reshape how you see the world.</p>
+            <p class="philosophy-text">Our team of travel curators has spent decades exploring the road less traveled, building relationships with local artisans, and discovering accommodations that tell their own story.</p>
+            <div class="philosophy-stats">
+                <div class="stat">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Destinations</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4K+</div>
+                    <div class="stat-label">Happy Travelers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <div class="experience-header">
+            <p class="section-tag">The Voyage Experience</p>
+            <h2 class="section-title">Every Detail, Deliberately Crafted</h2>
+        </div>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <svg class="experience-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="32" cy="32" r="28"/>
+                    <path d="M32 18v28M18 32h28"/>
+                </svg>
+                <h3>Private Expeditions</h3>
+                <p>Exclusive access to landmarks and experiences typically closed to the public, from after-hours museum tours to private vineyard tastings.</p>
+            </div>
+            <div class="experience-card">
+                <svg class="experience-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M32 8l6 12 14 2-10 10 2 14-12-6-12 6 2-14-10-10 14-2z"/>
+                </svg>
+                <h3>Local Authenticity</h3>
+                <p>Stay in family-run boutique hotels and heritage properties that offer genuine cultural immersion, not tourist traps.</p>
+            </div>
+            <div class="experience-card">
+                <svg class="experience-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="12" y="20" width="40" height="32" rx="2"/>
+                    <path d="M20 20v-8h24v8M24 12h16"/>
+                </svg>
+                <h3>Seamless Planning</h3>
+                <p>From签证 assistance to personalized itineraries, our dedicated travel concierge handles every detail of your journey.</p>
+            </div>
+            <div class="experience-card">
+                <svg class="experience-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="32" cy="32" r="24"/>
+                    <path d="M24 32l6 6 12-12"/>
+                </svg>
+                <h3>Guaranteed Excellence</h3>
+                <p>Every partner property and experience is personally vetted. If something doesn't meet our standards, we make it right.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-header" style="justify-content: center; text-align: center;">
+            <div>
+                <p class="section-tag">Traveler Stories</p>
+                <h2 class="section-title">Voices From Our Journeys</h2>
+            </div>
+        </div>
+        <div class="testimonial-slider">
+            <p class="testimonial-quote">"Voyage didn't just plan our honeymoon—they crafted an experience that changed how we see the world together. Every moment felt intentional, every detail was perfect."</p>
+            <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="Sarah Mitchell">
+                <span class="author-name">Sarah Mitchell</span>
+                <span class="author-location">Tokyo, Bali & Santorini</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Begin Your Journey</h2>
+            <p>Let us craft a travel experience that's uniquely yours. Share your dreams, and we'll turn them into unforgettable memories.</p>
+            <a href="#contact" class="cta-button">Plan Your Voyage</a>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">VOYAGE</div>
+                <p>Crafting extraordinary travel experiences for discerning explorers since 2009. Your journey begins here.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Destinations</h4>
+                <ul>
+                    <li><a href="#">Europe</a></li>
+                    <li><a href="#">Asia</a></li>
+                    <li><a href="#">Americas</a></li>
+                    <li><a href="#">Africa</a></li>
+                    <li><a href="#">Oceania</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">hello@voyage.com</a></li>
+                    <li><a href="#">+1 (555) 123-4567</a></li>
+                    <li><a href="#">New York, NY</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Voyage Travel. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
